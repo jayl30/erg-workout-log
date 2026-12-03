@@ -118,11 +118,11 @@ def log_workout(state: State) -> Page:
         Header("Log a Workout"),
         "Distance (Meters):",
         TextBox("distance"),
-        "Time - minutes:",
+        "Time - minutes (e.g. 7):",
         TextBox("minutes"),
-        "Time - seconds:",
+        "Time - seconds (e.g. 30):",
         TextBox("seconds"),
-        "Stroke rate (per minute):",
+        "Stroke rate (strokes per minute, e.g. 24):",
         TextBox("stroke_rate"),
         "Workout type:",
         SelectBox("workout_type", workout_types),
@@ -160,7 +160,7 @@ def view_history(state: State) -> Page:
         number += 1
     content.append("Filter by type:")
     content.append(SelectBox("filter_type", filter_options, state.filter_type))
-    content.append(Button("Apply filter", apply_filter))
+    content.append(Button("Show Workouts", apply_filter))
     content.append("Workout number to delete:")
     content.append(TextBox("workout_num"))
     content.append(Button("Delete", delete_workout))
@@ -251,11 +251,11 @@ assert_equal(log_workout(State("", [], 0, "All")), Page(State("", [], 0, "All"),
     Header("Log a Workout"),
     "Distance (Meters):",
     TextBox("distance"),
-    "Time - minutes:",
+    "Time - minutes (e.g. 7):",
     TextBox("minutes"),
-    "Time - seconds:",
+    "Time - seconds (e.g. 30):",
     TextBox("seconds"),
-    "Stroke rate (per minute):",
+    "Stroke rate (strokes per minute, e.g. 24):",
     TextBox("stroke_rate"),
     "Workout type:",
     SelectBox("workout_type", workout_types),
@@ -284,7 +284,7 @@ assert_equal(view_history(State("", [Workout(2000, 480, 30, "Test"),
                  "1. Test - 2000m in 8:00 (2:00 /500m, 30 spm)",
                  "Filter by type:",
                  SelectBox("filter_type", filter_options, "Test"),
-                 Button("Apply filter", apply_filter),
+                 Button("Show Workouts", apply_filter),
                  "Workout number to delete:",
                  TextBox("workout_num"),
                  Button("Delete", delete_workout),
